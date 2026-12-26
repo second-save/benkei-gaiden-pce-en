@@ -42,6 +42,8 @@ class ReleaseTests(unittest.TestCase):
             rebuilt = bps.apply(orig, bps_path.read_bytes())
             self.assertEqual(len(rebuilt), 0x100000)
             self.assertEqual(hashlib.sha1(rebuilt).hexdigest(), res["pce"][2])
+            # Picker hint row stays raw text: the cursor redraws from these bytes (issue #1).
+            self.assertNotEqual(rebuilt[0x150E9], 0xFC)
 
             with zipfile.ZipFile(zip_path, "r") as zf:
                 self.assertEqual(sorted(zf.namelist()), ["README.md", release.BPS_NAME])

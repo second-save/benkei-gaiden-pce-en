@@ -630,8 +630,13 @@ def build_patched(
             txt = "{end}"
         else:
             txt = _resolve_entry_text("b0a_menus", e, mode=mode, lang=lang, qa_overrides=overrides)
-        bk, ad = far.alloc(codec.encode(txt))
-        s5 = _stub5(bk, ad)
+        if mode == "translate" and idx == 4:
+            # In place like rows 0..3: the picker cursor redraws cells from these bytes, a far stub shows as garbage.
+            s5 = codec.encode(txt)
+            assert len(s5) == 22, f"b0a_menus[4] must be 22 bytes, got {len(s5)}"
+        else:
+            bk, ad = far.alloc(codec.encode(txt))
+            s5 = _stub5(bk, ad)
         if idx < 26:
             cpu = 0x4000 + (0x150E9 + len(menus_stub_low) - 0x14000)
             menus_stub_low.extend(s5)

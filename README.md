@@ -54,8 +54,8 @@ Download `benkei-gaiden-pce-en.zip` (or `.bps`) from [Releases](https://github.c
 
 | File | Size | CRC32 | SHA-1 |
 |---|---:|---|---|
-| `benkei-gaiden-pce-en.bps` | `336,813` B | `2144df1c` | `bfb3ae7ec6b32afe43dfd965f26012fab357c2d1` |
-| Patched `.pce` (`1 MiB` HuCard) | `1,048,576` B | `d99929aa` | `9e6ffc62d11803408dfceb9ad96cfcd32cbafcee` |
+| `benkei-gaiden-pce-en.bps` | `336,811` B | `2144df1c` | `3d4b1f2b679b344ffe69af0ad5b87a7a9a13d765` |
+| Patched `.pce` (`1 MiB` HuCard) | `1,048,576` B | `33ac98b2` | `cd965cd7074cabfa0c073acfc89a45e6e6a8561e` |
 
 > **Emulator & Save Notes:** Tested in **MesenCE 2.2.1** across cold-boot startup (`splash`, `title_credits`, `title_logo`, `title_menu`), opening story crawl & Rinsho-ji cutscene, field/status/item/jutsu/equip/shop/battle menus, Backup RAM saves, Travel Log & Test Mode passwords, ending slideshow, ending staff credits, and 25 cold-boot scenes (not yet tested on real PC Engine hardware or flashcart). Always start from a **cold boot**; savestates from the unpatched Japanese ROM are incompatible.
 
